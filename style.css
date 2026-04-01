@@ -1,0 +1,214 @@
+body {
+    background-image: url("images/logga.jpg");
+    background-size: cover; /*bilden fyller hela skärmen*/
+    background-position: center; /*centrerad*/
+    background-repeat: no-repeat; /*ingen upprepning*/
+    font-family: Arial, Helvetica, sans-serif; /*typsnitt*/
+}
+
+body::before {
+    content: ""; /*lager över bakgrundsbilden så texten syns bättre */
+    position: fixed; /*följer med när man scrollar*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1; /*ser till att lagret över bild ligger bakom allt annat innehåll*/
+}
+
+/* klocka och datum. transparent bakgrunt och rundade hörn */
+#clock-container {
+    justify-content: center;
+    display: flex;
+    gap: 20px;
+    background-color: rgba(208, 206, 206, 0.414);
+    border-radius: 40px;
+    -webkit-border-radius: 40px;
+    -moz-border-radius: 40px;
+    -ms-border-radius: 40px;
+    -o-border-radius: 40px;
+    padding: 10px;
+    width: fit-content;
+    margin: 50px auto;
+}
+
+/* centrerar och färgar text */
+#title-container {
+    color: rgb(208, 206, 206);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* korten. Flexbox. Wrap = radbrytning på mindre skärmar */
+.cards {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+    margin: 50px auto;
+    flex-wrap: wrap;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: rgba(208, 206, 206, 0.414);
+    border-radius: 20px;
+    padding: 15px;
+    width: 250px; 
+    box-sizing: border-box;
+}
+
+/* rubrikerna i korten. centrerade och fetstil */
+.card h2 {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* listorna i korten. flexbox för listan inuti kort, kolumn, mellanrum..*/
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    
+}
+
+/* samma design för listor, anteckningar, boxar */
+.card-list li,
+.box,
+textarea {
+    background-color: rgba(250, 246, 246, 0.6);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+/*ingen understrykning. */
+#link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+#link-list li {
+    display: flex;
+    justify-content: space-between; /* länk vänster, knapp höger */
+    align-items: center;
+    background-color: rgba(250, 246, 246, 0.588);
+    border-radius: 5px;
+    padding: 5px 8px;
+    margin-bottom: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* länken */
+#link-list a {
+    text-decoration: none; /*tar bort understreck */
+    color: inherit;
+}
+
+/* visar minusknappen som klickbar */
+#link-list button {
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+
+.clock {
+    font-weight: bold;
+}
+
+/* flexbox med mellanrum mellan inputfälten */
+.form {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* design på inputfälten. rundade hörn */
+.form input {
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between; 
+    gap: 10px;
+    font-size: 10px;
+}
+
+.name {
+    font-weight: bold;
+}
+
+#temp {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#info {
+    font-size: 10px;
+
+}
+
+#changeImageBackground {
+    position: fixed;           /* håller knappen på samma plats vid scroll */
+    bottom: 20px;              /* 20px upp från botten */
+    left: 50%;                 /* startar i mitten */
+    transform: translateX(-50%); /* flyttar knappen exakt till mitten */
+    padding: 8px 12px;         /* samma som resterande knappar*/
+    border: none;              /* inga kanter */
+    border-radius: 10px;       /* rundade hörn som korten */
+    background-color: rgba(250, 246, 246, 0.6); /* samma som kortens bakgrund */
+    cursor: pointer;           /* visar klickbarhet */
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;               /* textfärg */
+    transition: 0.2s;          /* effekt vid hover */
+    z-index: 10;               /* ser till att bilden ligger ovanpå */
+}
+
+#changeImageBackground:hover {
+    background-color: rgba(250, 246, 246, 0.9); /* ljusare vid hover */
+}
+
+/*fokus för knappar och inputfält -WCAG*/
+button:focus,
+input:focus {
+    outline: 2px solid rgb(242, 136, 7);
+}
+
+/*understrykning när man hovrar över en klickbar länk*/
+#link-list a:hover,
+#link-list a:focus {
+    text-decoration: underline;
+}
+
+/*MOBILANPASSNING*/
+@media (max-width: 600px) {
+    .cards { flex-direction: column; gap: 10px; }
+    .card { width: 90%; margin: 0 auto; }
+}
+

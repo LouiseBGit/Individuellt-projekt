@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="style.css" />
+        <title>Dashboard</title>
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <section id="clock-container">
+            <span id="clock" class="clock">--:--</span>
+            <span id="date" class="date">20 mars 2026</span>
+        </section>
+
+        <section id="title-container">
+            <h1 id="title">Dashboard</h1>
+        </section>
+
+        <section class="cards">
+            <section class="card" id="link-container">
+                <h2>Snabblänkar</h2>
+                <ul class="card-list" id="link-list"></ul>
+                <div class="form">
+                    <input id="link-title" placeholder="Titel" />
+                    <input id="link-url" placeholder="URL" />
+                    <button id="add-link">✚ Lägg till länk</button>
+                </div>
+            </section>
+
+            <section class="card" id="weather-container">
+                <h2>Dagens väder</h2>
+                <div class="card-list">
+                    <div class="box" id="weather-today">
+                        <p class="namn">Idag</p>
+                        <div class="details">
+                            <span class="temp"></span>
+                            <span class="info"></span>
+                        </div>
+                    </div>
+                    <div class="box" id="weather-tomorrow">
+                        <p class="namn">Imorgon</p>
+                        <div class="details">
+                            <span class="temp"></span>
+                            <span class="info"></span>
+                        </div>
+                    </div>
+                    <div class="box" id="weather-next">
+                        <p class="namn">Om två dagar</p>
+                        <div class="details">
+                            <span class="temp"></span>
+                            <span class="info"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="api-weather">
+                <h2>Värdet idag</h2>
+                <p id="card-list"></p>
+                <div class="form">
+                    <span class="city"></span>
+                    <span class="temp"></span>
+                    <span class="info"></span>
+                    <span class="moreInfo"></span>
+                </div>
+            </section>
+
+            <section class="card" id="text-container">
+                <h2>Anteckningar</h2>
+                <div class="card-list">
+                    <textarea id="text" placeholder="Text"></textarea>
+                </div>
+            </section>
+        </section>
+
+        <button id="changeImageBackground">Byt bakgrundsbild</button>
+    </body>
+</html>
